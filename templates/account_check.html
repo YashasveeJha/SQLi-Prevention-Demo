@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQLi Prevention — Check account | {{ "Vulnerable Implementation" if mode == "vulnerable" else "Remediated Implementation" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ mode }}">
+  <main>
+    <nav class="crumbs"><a href="{{ url_for('login') }}">&larr; Sign in</a></nav>
+    <p class="brand">SQLi Prevention</p>
+    <p class="tag">{{ "Vulnerable implementation" if mode == "vulnerable" else "Remediated implementation" }}</p>
+    <h1>Forgot your password?</h1>
+    <p class="muted">Enter your username and we'll tell you if we have an account on file. No sign-in needed.</p>
+    <p class="badge">Technique: Boolean-based &amp; time-based blind injection &middot; CWE-89</p>
+
+    <form method="get">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" value="{{ request.args.get('username', '') }}">
+      <button type="submit">Check</button>
+    </form>
+
+    {% if exists is not none %}
+      <p class="result {{ 'ok' if exists else 'bad' }}" role="status">
+        {{ "We found an account with that username." if exists else "No account with that username." }}
+      </p>
+    {% endif %}
+    {% if elapsed is not none %}
+      <p class="muted">Response time: {{ elapsed }}s</p>
+    {% endif %}
+    {% if query %}
+    <div class="inspector"><h3>SQL executed</h3><pre>{{ query }}</pre></div>
+    {% endif %}
+  </main>
+</body>
+</html>

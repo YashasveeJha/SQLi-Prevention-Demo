@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQLi Prevention — {{ "Vulnerable Implementation" if mode == "vulnerable" else "Remediated Implementation" }} | Sign in</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ mode }}">
+  <main>
+    <p class="brand">SQLi Prevention</p>
+    <p class="tag">
+      {% if mode == "vulnerable" %}Vulnerable implementation: string concatenation
+      {% else %}Remediated implementation: parameterized query{% endif %}
+    </p>
+    <h1>Sign in</h1>
+    <p class="badge">Technique: Authentication bypass (tautology) &middot; CWE-89</p>
+
+    <form method="post" autocomplete="off">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" required autofocus>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="text" required>
+
+      <button type="submit">Sign in</button>
+    </form>
+
+    <p class="nav-links"><a href="{{ url_for('account_check') }}">Forgot your password?</a></p>
+
+    {# Jinja escapes everything below by default, so injected text is shown literally. #}
+    {% if error %}
+      <p class="result bad" role="alert">{{ error }}</p>
+    {% endif %}
+
+    {% if query %}
+    <section class="inspector" aria-label="Query inspector">
+      <h2>{{ "SQL the database received" if mode == "vulnerable" else "SQL template (fixed)" }}</h2>
+      <pre>{{ query }}</pre>
+      {% if params %}
+        <h2>Bound values (data only, never parsed as SQL)</h2>
+        <pre>{{ params }}</pre>
+      {% endif %}
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

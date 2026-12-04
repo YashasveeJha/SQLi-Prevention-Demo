@@ -1,0 +1,67 @@
+:root {
+  --bg: #eef1f4; --ink: #17212b; --muted: #5b6875; --line: #c9d1d9; --panel: #fff;
+  --accent: #c2410c; --accent-soft: #fdeee6;
+  --ok: #0f766e; --ok-soft: #e0f4f1; --bad: #b91c1c; --bad-soft: #fde8e8;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+body.secure { --accent: #0f766e; --accent-soft: #e0f4f1; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #11171d; --ink: #e8edf2; --muted: #9aa7b4; --line: #2c3742; --panel: #1a222b;
+          --ok-soft: #10312e; --bad-soft: #3a1717; --ok: #5eead4; --bad: #fca5a5; }
+  body.vulnerable { --accent: #fb923c; --accent-soft: #3a2314; }
+  body.secure { --accent: #5eead4; --accent-soft: #10312e; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem;
+       background: var(--bg); color: var(--ink); }
+main { width: min(100%, 30rem); background: var(--panel); border: 1px solid var(--line);
+       border-top: 6px solid var(--accent); border-radius: 6px; padding: 1.75rem; }
+.tag { margin: 0 0 .5rem; font-weight: 600; color: var(--accent); }
+h1 { margin: 0 0 1.25rem; font-size: 1.75rem; }
+h2 { margin: 1rem 0 .35rem; font-size: .9rem; color: var(--muted); font-weight: 600; }
+label { display: block; margin: .9rem 0 .3rem; font-weight: 600; }
+input { width: 100%; padding: .65rem .75rem; font: inherit; color: inherit;
+        background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+input:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button { margin-top: 1.25rem; width: 100%; padding: .75rem; font: inherit; font-weight: 600;
+         color: #fff; background: var(--accent); border: 0; border-radius: 4px; cursor: pointer; }
+body.secure button, body.vulnerable button { color: var(--panel); }
+.result { margin: 1.25rem 0 0; padding: .75rem; border-radius: 4px; border-left: 4px solid; }
+.result.ok { background: var(--ok-soft); border-color: var(--ok); }
+.result.bad { background: var(--bad-soft); border-color: var(--bad); }
+.inspector { margin-top: 1.25rem; padding-top: .25rem; border-top: 1px dashed var(--line); }
+pre { margin: 0; padding: .75rem; background: var(--accent-soft); border-radius: 4px;
+      font: .85rem/1.5 ui-monospace, "Cascadia Mono", Menlo, monospace;
+      white-space: pre-wrap; word-break: break-word; }
+
+/* Dashboard */
+main.wide { width: min(100%, 46rem); }
+.muted { margin: 0 0 .5rem; color: var(--muted); }
+.record { display: grid; grid-template-columns: 9rem 1fr; gap: .5rem 1rem; margin: 0; }
+.record dt { color: var(--muted); font-weight: 600; }
+.record dd { margin: 0; }
+.record dd.private { background: var(--accent-soft); padding: .5rem .75rem; border-radius: 4px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; }
+body.vulnerable button.secondary, body.secure button.secondary {
+  width: auto; margin-top: 1.25rem; padding: .6rem 1.1rem; color: var(--ink);
+  background: transparent; border: 1px solid var(--line);
+}
+@media (max-width: 30rem) { .record { grid-template-columns: 1fr; gap: .1rem; } .record dd { margin-bottom: .6rem; } }
+
+/* Directory / account-check pages */
+.crumbs { margin: 0 0 .75rem; font-size: .9rem; }
+.crumbs a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.crumbs a:hover { text-decoration: underline; }
+.badge { display: inline-block; margin: 0 0 .75rem; padding: .25rem .65rem; font-size: .8rem;
+         font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; }
+main.wide section { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px dashed var(--line); }
+.nav-links { margin: 1.25rem 0 0; }
+.nav-links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.nav-links a:hover { text-decoration: underline; }
+
+/* Project brand label */
+.brand { margin: 0 0 .35rem; font-size: .8rem; font-weight: 700; letter-spacing: .02em;
+         color: var(--muted); }

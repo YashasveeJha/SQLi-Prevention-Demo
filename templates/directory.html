@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQLi Prevention — Directory | {{ "Vulnerable Implementation" if mode == "vulnerable" else "Remediated Implementation" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ mode }}">
+  <main class="wide">
+    <nav class="crumbs"><a href="{{ url_for('dashboard') }}">&larr; Dashboard</a></nav>
+    <p class="brand">SQLi Prevention</p>
+    <p class="tag">{{ "Vulnerable implementation" if mode == "vulnerable" else "Remediated implementation" }}</p>
+    <h1>Employee directory</h1>
+    <p class="muted">Look up a colleague's name, department and email. Everyone signed in can use this.</p>
+
+    {% if error %}<p class="result bad" role="alert">{{ error }}</p>{% endif %}
+
+    <section>
+      <h2>Search by name or department</h2>
+      <p class="badge">Technique: UNION-based extraction &middot; CWE-89</p>
+      <form method="get">
+        <input type="hidden" name="id" value="{{ request.args.get('id', '') }}">
+        <label for="q">Name or department</label>
+        <input id="q" name="q" type="text" value="{{ request.args.get('q', '') }}" placeholder="e.g. Marketing">
+        <button type="submit">Search</button>
+      </form>
+      {% if results is not none %}
+        {% if results %}
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Column 1</th><th>Column 2</th><th>Column 3</th></tr></thead>
+            <tbody>
+            {% for r in results %}
+              <tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+          <p class="muted">No matches.</p>
+        {% endif %}
+      {% endif %}
+      {% if search_query %}
+      <div class="inspector"><h3>SQL executed</h3><pre>{{ search_query }}</pre></div>
+      {% endif %}
+    </section>
+
+    <section>
+      <h2>Look up a colleague by employee ID</h2>
+      <p class="badge">Technique: Numeric injection, no quotes needed &middot; CWE-89</p>
+      <form method="get">
+        <input type="hidden" name="q" value="{{ request.args.get('q', '') }}">
+        <label for="id">Employee ID</label>
+        <input id="id" name="id" type="text" value="{{ request.args.get('id', '') }}" placeholder="e.g. 2">
+        <button type="submit">Look up</button>
+      </form>
+      {% if profile is not none %}
+        {% if profile %}
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Column 1</th><th>Column 2</th><th>Column 3</th></tr></thead>
+            <tbody>
+            {% for r in profile %}
+              <tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+          <p class="muted">No employee with that ID.</p>
+        {% endif %}
+      {% endif %}
+      {% if profile_query %}
+      <div class="inspector"><h3>SQL executed</h3><pre>{{ profile_query }}</pre></div>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

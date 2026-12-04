@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQLi Prevention — Dashboard | {{ "Vulnerable Implementation" if mode == "vulnerable" else "Remediated Implementation" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ mode }}">
+  <main class="wide">
+    <p class="brand">SQLi Prevention</p>
+    <p class="tag">
+      {% if mode == "vulnerable" %}Vulnerable implementation{% else %}Remediated implementation{% endif %}
+    </p>
+    <h1>Welcome, {{ me["full_name"] }}</h1>
+    <p class="muted">Signed in as <strong>{{ me["username"] }}</strong> with the role {{ me["role"] }}.</p>
+
+    <h2>Your private record</h2>
+    <dl class="record">
+      <dt>Email</dt><dd>{{ me["email"] }}</dd>
+      <dt>Department</dt><dd>{{ me["department"] }}</dd>
+      <dt>Salary</dt><dd>${{ "{:,}".format(me["salary"]) }}</dd>
+      <dt>Private note</dt><dd class="private">{{ me["private_note"] }}</dd>
+    </dl>
+
+    {% if everyone %}
+    <h2>Confidential: all employee records (administrators only)</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Username</th><th>Name</th><th>Email</th><th>Department</th><th>Salary</th></tr></thead>
+        <tbody>
+        {% for p in everyone %}
+          <tr><td>{{ p["username"] }}</td><td>{{ p["full_name"] }}</td><td>{{ p["email"] }}</td>
+              <td>{{ p["department"] }}</td><td>${{ "{:,}".format(p["salary"]) }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if query %}
+    <section class="inspector" aria-label="Login query inspector">
+      <h2>The SQL that authenticated this session</h2>
+      <pre>{{ query }}</pre>
+      {% if params %}
+        <h2>Bound values (data only, never parsed as SQL)</h2>
+        <pre>{{ params }}</pre>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <p class="nav-links"><a href="{{ url_for('directory') }}">Browse the employee directory &rarr;</a></p>
+
+    <form method="post" action="{{ url_for('logout') }}">
+      <button type="submit" class="secondary">Log out</button>
+    </form>
+  </main>
+</body>
+</html>
